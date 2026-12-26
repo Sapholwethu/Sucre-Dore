@@ -1,0 +1,219 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sucre Doré – Checkout</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Cormorant Garamond", serif;
+            background: linear-gradient(to left, #E6D1A8, #E8D6B5, #DCC39B);
+            margin: 0;
+            padding: 20px 20px 80px;
+            text-align: center;
+            color: #3b2f2f;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            background: linear-gradient(135deg, #926F34, #DFBD69, #AE8625);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 27px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: 0.3s ease;
+        }
+
+            .back-button:hover {
+                transform: scale(1.1);
+            }
+
+        h1 {
+            font-family: "Lucida Handwriting", cursive;
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        form {
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+            background-color: transparent;
+            border: 2px solid #8b6f47;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(139, 111, 71, 0.2);
+            transition: transform 0.2s;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #8b6f47;
+            border-radius: 5px;
+            background-color: #fdf6e3;
+            font-family: "Cormorant Garamond", serif;
+            color: #3b2f2f;
+        }
+
+        button:not(.back-button) {
+            background: linear-gradient(135deg, #926F34, #DFBD69, #AE8625);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+            button:not(.back-button):hover {
+                transform: translateY(-2px);
+            }
+
+        .confirmation {
+            display: none;
+            margin: 30px auto;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #3b2f2f;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to left, #E6D1A8, #E8D6B5, #DCC39B);
+            text-align: center;
+            padding: 15px 0;
+            font-size: 1rem;
+            color: #0a0703;
+            font-family: "Cormorant Garamond", serif;
+            box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        @media (max-width: 600px) {
+            .back-button {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin-bottom: 15px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <button type="button" class="back-button"
+            onclick="goBack()"
+            title="Go Back"
+            aria-label="Go back">
+        ←
+    </button>
+
+    <h1>Sucre Doré</h1>
+    <p>Complete your order below</p>
+
+    <form id="checkoutForm" novalidate>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="address">Street Address</label>
+        <input type="text" id="address" name="address" required>
+
+        <label for="city">City</label>
+        <input type="text" id="city" name="city" required>
+
+        <label for="zip">Zip / Postal Code</label>
+        <input type="text" id="zip" name="zip"
+               required pattern="[0-9]{4,6}"
+               title="Enter a valid postal code">
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone"
+               required pattern="[0-9+\-\s]{7,15}"
+               title="Enter a valid phone number">
+
+        <button type="submit">Place Order</button>
+    </form>
+
+    <div class="confirmation" id="confirmationMessage">
+        Thank you for your purchase! 🧁✨
+        <br>
+        We’ll be in touch shortly with your order details.
+    </div>
+
+    <footer>
+        © 2025 Sucre Doré | Crafted with love and luxury 🖤
+    </footer>
+
+    <script>
+                function goBack() {
+                    if (document.referrer &&
+                        new URL(document.referrer).origin === window.location.origin) {
+                        history.back();
+                    } else {
+                        window.location.href = "Homepage.html";
+                    }
+                }
+
+                const form = document.getElementById("checkoutForm");
+                const confirmation = document.getElementById("confirmationMessage");
+
+                form.addEventListener("submit", function (event) {
+                    event.preventDefault();
+
+                    if (form.checkValidity()) {
+                        form.style.display = "none";
+                        confirmation.style.display = "block";
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                    } else {
+                        form.reportValidity();
+                    }
+                });
+    </script>
+</body>
+</html>

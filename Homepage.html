@@ -1,0 +1,374 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Sucre Dore Bakery</title>
+
+    <style>
+        body {
+            background: linear-gradient(to left,#E6D1A8, #E8D6B5, #DCC39B );
+            font-family: "Cormorant Garamond", serif;
+            margin: 0;
+            padding: 0 0 80px 0;
+            box-sizing: border-box;
+        }
+
+        header {
+            background: linear-gradient(to left,#E6D1A8, #E8D6B5, #DCC39B );
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        h1 {
+            font-family: "Lucida Handwriting", cursive;
+            margin: 0;
+            font-size: 50px;
+            color: #0a0703
+        }
+
+        h2 {
+            font-family: "Cormorant Garamond", serif;
+            color: #0a0703;
+            align-items: center;
+        }
+
+        ul {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 25px;
+            display: flex;
+            list-style-type: none;
+            margin: 0;
+            padding: 10px 18px;
+            gap: 30px;
+        }
+
+            ul li a {
+                text-decoration: none;
+                color: #0a0703;
+                padding: 8px 16px;
+                border-radius: 8px;
+                transition: 0.3s ease;
+            }
+
+                ul li a:hover {
+                    background-color: #C9A96880;
+                    color: white;
+                }
+
+        main {
+            min-height: 100vh;
+            background: linear-gradient(to left, #E6D1A8, #E8D6B5, #DCC39B);
+            display: flex;
+            align-items: center;
+            align-content: center;
+            justify-content: space-around;
+            padding: 50px 80px;
+            color: #0a0703;
+        }
+
+        .hero-text {
+            max-width: 45%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+            .hero-text h2 {
+                font-size: 24px;
+                line-height: 1.5;
+            }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+            .buttons a {
+                background: linear-gradient(135deg, #926F34, #DFBD69, #AE8625);
+                color: white;
+                padding: 12px 24px;
+                border-radius: 10px;
+                text-decoration: none;
+                font-size: 18px;
+                transition: 0.3s ease;
+                box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+            }
+
+                .buttons a:hover {
+                    background-color: #b28d54;
+                }
+
+        .hero-image-wrapper img {
+            width: 450px;
+        }
+
+        /* PRODUCT CATEGORIES SECTION */
+        .product-categories {
+            text-align: center;
+            padding: 80px 60px;
+            background: linear-gradient(to left,#E6D1A8, #E8D6B5, #DCC39B);
+        }
+
+        .section-title {
+            font-size: 38px;
+            margin-bottom: 40px;
+            color: #0a0703;
+            position: relative;
+            text-align: center;
+        }
+
+            .section-title::after {
+                content: "";
+                display: block;
+                width: 150px;
+                height: 4px;
+                background: linear-gradient(135deg, #926F34, #DFBD69, #AE8625);
+                margin: 10px auto 0;
+                border-radius: 2px;
+            }
+
+        .category-list {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 50px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+            .category-list li {
+                background-color: #F8EEDC;
+                border-radius: 20px;
+                width: 330px;
+                box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+                overflow: hidden;
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+                .category-list li a {
+                    display: block;
+                    width: 300px;
+                    height: 100%;
+                    text-decoration: none;
+                    color: inherit;
+                    align-content: center;
+                }
+
+
+                .category-list li:hover {
+                    background-color: #F8EEDC;
+                    transform: translateY(-10px);
+                    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+                }
+
+            .category-list img {
+                width: 300px;
+                height: 220px;
+                object-fit: cover;
+                border-radius: 20px;
+                align-content: center;
+                align-items: center;
+            }
+
+        .name {
+            font-size: 26px;
+            color: #0a0703;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .text {
+            font-size: 18px;
+            color: #4a4031;
+            padding: 0 20px 25px;
+            text-align: center;
+        }
+
+        /* FEATURED PRODUCTS SECTION */
+        .Featured-Products {
+            text-align: center;
+            background: linear-gradient(to left,#E6D1A8, #E8D6B5, #DCC39B);
+            padding: 80px 20px;
+        }
+
+        .slideshow-container {
+            position: relative;
+            width: 80%;
+            max-width: 900px;
+            height: 500px;
+            margin: 40px auto 0;
+            overflow: hidden;
+        }
+
+        .video-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+            border-radius: 20px;
+            display: none;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+            .video-slide.active {
+                display: block;
+                animation: fade 1.5s ease-in-out;
+            }
+
+        .video-dots {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .v-dot {
+            height: 12px;
+            width: 12px;
+            margin: 0 5px;
+            background-color: #C9A968;
+            border-radius: 50%;
+            display: inline-block;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+            .v-dot.active, .v-dot:hover {
+                background-color: #E6D1A8;
+            }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to left, #E6D1A8, #E8D6B5, #DCC39B);
+            text-align: center;
+            padding: 15px 0;
+            font-size: 1rem;
+            color: #0a0703;
+            font-family: "Cormorant Garamond", serif;
+            box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.1);
+            z-index: 100; /* ensures it appears above everything else */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2> 🍰 Sucre Dor&eacute;</h2>
+        <ul>
+            <li>
+                <a href="Homepage.html">Home</a>
+            </li>
+            <li>
+                <a href="Product_Listings.html">Products</a>
+            </li>
+            <li>
+                <a href="Cart_Page.html">Cart</a>
+            </li>
+            <li>
+                <a href="About_and_Contact.html">About</a>
+            </li>
+        </ul>
+    </header>
+    <main>
+        <div class="hero-text">
+            <h2>Welcome <br />To</h2>
+            <h1>Sucre Dor&eacute;</h1>
+            <h2>Where sweetness meets sophistication. <br />~ Your taste of elegance crafted with love and luxury!</h2>
+
+            <div class="buttons">
+                <a href="Product_Listings.html">Order Now</a>
+                <a href="About_and_Contact.html">Contact Us</a>
+            </div>
+        </div>
+
+        <div class="hero-image-wrapper">
+            <img src="Images/HeroImage.PNG" alt="Croissant" />
+        </div>
+    </main>
+    <!--Product Categories-->
+    <section class="product-categories">
+        <h2 class="section-title">Our Products</h2>
+        <div class="section-content">
+            <ul class="category-list">
+                <li class="Croissants">
+                    <a href="Product_Listings.html?category=Croissant" style="text-decoration:none; color:inherit;">
+                        <img src="Images/Croissant au Chocolat.jpeg" alt="Croissants" />
+                        <h3 class="name">Croissants</h3>
+                        <p class="text">Wide range of Buttery Croissants with delicious fillings.</p>
+                    </a>
+                </li>
+                <li class="Cookies">
+                    <a href="Product_Listings.html?category=Biscuit" style="text-decoration:none; color:inherit;">
+                        <img src="Images/Sucre de Velvet.jpeg" alt="Cookies" />
+                        <h3 class="name">Cookies</h3>
+                        <p class="text">Wide range of Perfectly Baked cookies fillied with flavour.</p>
+                    </a>
+                </li>
+                <li class="Cupcakes">
+                    <a href="Product_Listings.html?category=Cupcake" style="text-decoration:none; color:inherit;">
+                        <img src="Images/Creme Espresso.jpeg" alt="Cupcakes" />
+                        <h3 class="name">Cupcakes</h3>
+                        <p class="text">Wide range of Soft and Creamy cupcakes that taste like luxury.</p>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!--Featured Products-->
+    <section class="Featured-Products">
+        <h2 class="section-title">Featured Products</h2>
+
+        <div class="slideshow-container">
+            <a href="Product_Details.html#DoreChocCaramela">
+                <video class="video-slide" src="Videos/Dore ChocCaramela.mp4" muted autoplay></video>
+            </a>
+            <video class="video-slide" src="Videos/Everything Matcha.mp4" muted autoplay></video>
+            <video class="video-slide" src="Videos/Sale.mp4" muted autoplay></video>
+
+            <div class="video-dots">
+                <span class="v-dot active" onclick="showVideo(1)"></span>
+                <span class="v-dot" onclick="showVideo(2)"></span>
+                <span class="v-dot" onclick="showVideo(3)"></span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        © 2025 Sucre Doré | Crafted with love and luxury 🖤
+    </footer>
+
+    <!--JavaScript-->
+    <script>let videoIndex = 0;
+        const videos = document.getElementsByClassName("video-slide");
+        const dots = document.getElementsByClassName("v-dot");
+
+        function showVideo(n) {
+            for (let i = 0; i < videos.length; i++) {
+                videos[i].pause();
+                videos[i].classList.remove("active");
+            }
+            for (let i = 0; i < dots.length; i++) {
+                dots[i].classList.remove("active");
+            }
+            videos[n - 1].classList.add("active");
+            dots[n - 1].classList.add("active");
+            videos[n - 1].play();
+        }
+
+        function autoSlide() {
+            videoIndex++;
+            if (videoIndex > videos.length) { videoIndex = 1; }
+            showVideo(videoIndex);
+            setTimeout(autoSlide, 4000); // switch every 8 seconds
+        }
+
+        showVideo(1);
+        autoSlide();</script>
+
+</body>
+</html>

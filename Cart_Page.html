@@ -1,323 +1,135 @@
-﻿
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Cart | Sucre Doré Bakery</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: "Poppins", sans-serif;
-            background: linear-gradient(to left, #E6D1A8, #E8D6B5, #DCC39B);
-            margin: 0;
-            padding: 20px;
-            color: black;
-        }
-
-        .back-button {
-            position: absolute;
-            top: 25px;
-            left: 25px;
-            background: linear-gradient(135deg, #926F34, #DFBD69, #AE8625);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 45px;
-            height: 45px;
-            font-size: 27px;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            transition: 0.3s ease;
-        }
-
-            .back-button:hover {
-                transform: scale(1.1);
-            }
-
-        h1 {
-            text-align: center;
-            font-family: "Lucida Handwriting", cursive;
-            margin: 20px 0 40px;
-        }
-
-        #empty-cart {
-            text-align: center;
-            font-size: 18px;
-            margin-top: 50px;
-            display: none;
-        }
-
-        table {
-            width: 90%;
-            margin: 0 auto;
-            border-collapse: collapse;
-            background-color: white;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        th, td {
-            border-bottom: 1px solid #ddd;
-            padding: 12px;
-            text-align: center;
-        }
-
-        img {
-            width: 70px;
-            height: 70px;
-            border-radius: 8px;
-            object-fit: cover;
-        }
-
-        .qty-btn {
-            padding: 4px 10px;
-            border: none;
-            background: linear-gradient(135deg, #926F34, #DFBD69, #AE8625);
-            color: white;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .remove-btn {
-            background-color: crimson;
-            color: white;
-            border: none;
-            padding: 5px 10px;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        #cart-summary {
-            text-align: right;
-            width: 90%;
-            margin: 20px auto;
-            font-size: 18px;
-            font-weight: bold;
-            display: none;
-        }
-
-        .buttons {
-            text-align: center;
-        }
-
-        #checkout-btn {
-            display: inline-block;
-            width: 220px;
-            margin: 20px auto;
-            background: linear-gradient(135deg, #926F34, #DFBD69, #AE8625);
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 16px;
-            cursor: pointer;
-            text-align: center;
-            text-decoration: none;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            transition: 0.3s ease;
-        }
-
-            #checkout-btn:hover {
-                transform: translateY(-2px);
-            }
-
-        footer {
-            text-align: center;
-            margin-top: 50px;
-            font-size: 14px;
-        }
-
-        @media (max-width: 650px) {
-            table {
-                width: 100%;
-                font-size: 13px;
-            }
-
-            th, td {
-                padding: 7px 4px;
-            }
-
-            #cart-summary {
-                width: 100%;
-            }
-
-            .back-button {
-                position: relative;
-                top: auto;
-                left: auto;
-                margin-bottom: 15px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-    <button type="button" class="back-button"
-            onclick="goBack()"
-            title="Go Back"
-            aria-label="Go back">
-        ←
-    </button>
-
-    <h1>Your Cart</h1>
-
-    <p id="empty-cart">Your cart is empty 🥐</p>
-
-    <table id="cart-table">
-        <thead>
-            <tr>
-                <th>Item</th>
-                <th>Price</th>
-                <th>Quantity</th>
-                <th>Subtotal</th>
-                <th>Remove</th>
-            </tr>
-        </thead>
-        <tbody id="cart-body"></tbody>
-    </table>
-
-    <div id="cart-summary">
-        Total: <span id="cart-total">R0.00</span>
-    </div>
-
-    <div class="buttons">
-        <a id="checkout-btn" href="Checkout.html">Proceed to Checkout</a>
-    </div>
-
-    <footer>
-        © 2025 Sucre Doré | Crafted with love and luxury 🖤✨
-    </footer>
-
-    <script>
-                function goBack() {
-                    if (document.referrer &&
-                        new URL(document.referrer).origin === window.location.origin) {
-                        history.back();
-                    } else {
-                        window.location.href = "Homepage.html";
-                    }
-                }
-
-                function getCart() {
-                    try {
-                        const cart = JSON.parse(localStorage.getItem("cart")) || [];
-                        return Array.isArray(cart) ? cart : [];
-                    } catch (error) {
-                        console.error("Could not read the cart:", error);
-                        return [];
-                    }
-                }
-
-                function saveCart(cart) {
-                    localStorage.setItem("cart", JSON.stringify(cart));
-                    renderCart();
-                }
-
-                function renderCart() {
-                    const cart = getCart();
-                    const tbody = document.getElementById("cart-body");
-                    const totalDisplay = document.getElementById("cart-total");
-                    const emptyMsg = document.getElementById("empty-cart");
-                    const cartTable = document.getElementById("cart-table");
-                    const summary = document.getElementById("cart-summary");
-                    const checkoutBtn = document.getElementById("checkout-btn");
-
-                    tbody.innerHTML = "";
-                    let total = 0;
-
-                    if (cart.length === 0) {
-                        emptyMsg.textContent = "Your cart is empty 🥐";
-                        emptyMsg.style.display = "block";
-                        cartTable.style.display = "none";
-                        summary.style.display = "none";
-
-                        checkoutBtn.removeAttribute("href");
-                        checkoutBtn.textContent = "Return to Products";
-
-                        checkoutBtn.onclick = function (event) {
-                            event.preventDefault();
-                            window.location.href = "Product_Details.html";
-                        };
-
-                        return;
-                    }
-
-                    checkoutBtn.onclick = null;
-                    checkoutBtn.href = "Checkout.html";
-                    checkoutBtn.textContent = "Proceed to Checkout";
-
-                    emptyMsg.style.display = "none";
-                    cartTable.style.display = "table";
-                    summary.style.display = "block";
-
-                    cart.forEach((item, index) => {
-                        const subtotal = Number(item.price) * Number(item.quantity);
-                        total += subtotal;
-
-                        const row = document.createElement("tr");
-
-                        row.innerHTML = `
-                            <td>
-                                <img src="${item.image}" alt="${item.name}">
-                                <br>
-                                ${item.size} ${item.name}
-                            </td>
-                            <td>R${Number(item.price).toFixed(2)}</td>
-                            <td>
-                                <button class="qty-btn"
-                                        onclick="changeQuantity(${index}, -1)">−</button>
-                                ${item.quantity}
-                                <button class="qty-btn"
-                                        onclick="changeQuantity(${index}, 1)">+</button>
-                            </td>
-                            <td>R${subtotal.toFixed(2)}</td>
-                            <td>
-                                <button class="remove-btn"
-                                        onclick="removeItem(${index})">✖</button>
-                            </td>
-                        `;
-
-                        tbody.appendChild(row);
-                    });
-
-                    totalDisplay.textContent = `R${total.toFixed(2)}`;
-                }
-
-                function changeQuantity(index, delta) {
-                    const cart = getCart();
-
-                    if (!cart[index]) return;
-
-                    cart[index].quantity += delta;
-
-                    if (cart[index].quantity <= 0) {
-                        cart.splice(index, 1);
-                    }
-
-                    saveCart(cart);
-                }
-
-                function removeItem(index) {
-                    const cart = getCart();
-
-                    if (index < 0 || index >= cart.length) return;
-
-                    cart.splice(index, 1);
-                    saveCart(cart);
-                }
-
-                document.addEventListener("DOMContentLoaded", renderCart);
-    </script>
-</body>
-</html>
-
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion></ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{75D30F4D-E71E-4CDD-B5E5-C52684524965}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>INF164_G15_Ass3</RootNamespace>
+    <AssemblyName>INF164_G15_Ass3</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44300</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp></NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="About_and_Contact.html" />
+    <Content Include="Cart_Page.html" />
+    <Content Include="Checkout.html" />
+    <Content Include="Homepage.html" />
+    <Content Include="Images\Caramel de Reve.jpg" />
+    <Content Include="Images\Creme Espresso.jpeg" />
+    <Content Include="Images\Croissant au Caramel.jpeg" />
+    <Content Include="Images\Croissant au Chocolat.jpeg" />
+    <Content Include="Images\Croissant au Matcha.jpeg" />
+    <Content Include="Images\Dore ChocCaramela.jpeg" />
+    <Content Include="Images\HeroImage.png" />
+    <Content Include="Images\Le Delise Matcha.jpeg" />
+    <Content Include="Images\Matcha Amour.jpeg" />
+    <Content Include="Images\Sucre de Velvet.jpeg" />
+    <Content Include="Product_Details.html" />
+    <Content Include="Product_Listings.html" />
+    <Content Include="Videos\Dore ChocCaramela.mp4" />
+    <Content Include="Videos\Everything Matcha.mp4" />
+    <Content Include="Videos\Sale.mp4" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup />
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>51422</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44300/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl></CustomServerUrl>
+          <StartAction>SpecificPage</StartAction>
+          <StartPageUrl>Homepage.html</StartPageUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them. For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+</Project>
